@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="icon" href="logo.am.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisuda Kelas XII — Pondok Pesantren Al-Mukhlis — 27 Juni 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 50:'#eef0f6', 100:'#d5d9e8', 200:'#abb3d1', 300:'#818dba', 400:'#5767a3', 500:'#3d4f8c', 600:'#2e3d70', 700:'#1f2b54', 800:'#131a38', 900:'#080d1c' },
+                        gold: { 50:'#fdf9ed', 100:'#f9efd0', 200:'#f3dda1', 300:'#edcb72', 400:'#e7b943', 500:'#d4a843', 600:'#b8922e', 700:'#8c6f23', 800:'#604c18', 900:'#34290d' },
+                        burgundy: { 50:'#fdf2f4', 100:'#fce7eb', 200:'#f9cfd8', 300:'#f4a7b8', 400:'#ec7a95', 500:'#d4496a', 600:'#b93050', 700:'#9b2340', 800:'#7B1D3A', 900:'#5c152d' }
+                    },
+                    fontFamily: { display:['Playfair Display','serif'], body:['Inter','sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        html { scroll-behavior: smooth; }
+        
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        @keyframes sparkle { 0%,100%{opacity:0.3;transform:scale(0.8)} 50%{opacity:1;transform:scale(1.2)} }
+        @keyframes confettiFall { 0%{transform:translateY(-100vh) rotate(0deg);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+        @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        @keyframes waPulse { 0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.4)} 50%{box-shadow:0 0 0 12px rgba(37,211,102,0)} }
+        
+        .animate-fade-up { animation:fadeInUp 0.8s ease-out forwards; }
+        .animate-float { animation:float 3s ease-in-out infinite; }
+        .animate-sparkle { animation:sparkle 2s ease-in-out infinite; }
+        .delay-100{animation-delay:.1s} .delay-200{animation-delay:.2s} .delay-300{animation-delay:.3s} .delay-400{animation-delay:.4s} .delay-500{animation-delay:.5s} .delay-600{animation-delay:.6s}
+        
+        .scroll-animate { opacity:0; transform:translateY(30px); transition:all 0.8s ease-out; }
+        .scroll-animate.visible { opacity:1; transform:translateY(0); }
+        
+        .hero-bg { background:linear-gradient(135deg,#080d1c 0%,#131a38 30%,#1f2b54 60%,#2e3d70 100%); background-size:200% 200%; animation:gradientShift 8s ease infinite; }
+        .gold-gradient { background:linear-gradient(135deg,#d4a843,#f3dda1,#d4a843); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .section-divider { height:1px; background:linear-gradient(to right,transparent,#d4a843,transparent); }
+        .islamic-pattern { background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4a843' stroke-width='0.4' opacity='0.07'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z'/%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40Z'/%3E%3Cpath d='M40 20 L60 40 L40 60 L20 40Z'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E"); }
+        .map-container { position:relative; background:linear-gradient(135deg,#1f2b54,#2e3d70); border-radius:16px; overflow:hidden; }
+        .confetti-piece { position:fixed; width:10px; height:10px; top:-10px; z-index:9999; animation:confettiFall linear forwards; pointer-events:none; }
+        .nav-blur { backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+        .card-glass { background:rgba(255,255,255,0.03); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(212,168,67,0.15); }
+        .btn-gold { background:linear-gradient(135deg,#d4a843,#b8922e); color:#080d1c; font-weight:600; padding:12px 32px; border-radius:9999px; transition:all 0.3s; box-shadow:0 4px 15px rgba(212,168,67,0.3); }
+        .btn-gold:hover { background:linear-gradient(135deg,#e7b943,#d4a843); box-shadow:0 6px 25px rgba(212,168,67,0.5); transform:translateY(-2px); }
+        .btn-outline-gold { border:1px solid #d4a843; color:#d4a843; padding:10px 28px; border-radius:9999px; transition:all 0.3s; }
+        .btn-outline-gold:hover { background:#d4a843; color:#080d1c; }
+        .burgundy-badge { background:linear-gradient(135deg,#7B1D3A,#9b2340); color:#fce7eb; font-size:11px; padding:4px 14px; border-radius:9999px; display:inline-block; }
+        ::-webkit-scrollbar { width:6px; } ::-webkit-scrollbar-track { background:#080d1c; } ::-webkit-scrollbar-thumb { background:#d4a843; border-radius:3px; }
+        .toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(100px); background:linear-gradient(135deg,#d4a843,#b8922e); color:#080d1c; padding:14px 28px; border-radius:12px; font-weight:500; z-index:10000; transition:transform 0.4s ease; box-shadow:0 10px 30px rgba(212,168,67,0.3); }
+        .toast.show { transform:translateX(-50%) translateY(0); }
+        .gallery-img { transition:all 0.5s; filter:grayscale(20%) brightness(0.9); }
+        .gallery-img:hover { filter:grayscale(0%) brightness(1); transform:scale(1.05); }
+        .lightbox-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:10001; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.3s; }
+        .lightbox-overlay.active { opacity:1; pointer-events:all; }
+        .lightbox-overlay img { max-width:90vw; max-height:85vh; object-fit:contain; border-radius:12px; }
+
+        /* ADMIN */
+        .admin-overlay { position:fixed; inset:0; background:rgba(8,13,28,0.97); z-index:20000; overflow-y:auto; opacity:0; pointer-events:none; transition:opacity 0.3s; }
+        .admin-overlay.active { opacity:1; pointer-events:all; }
+        .admin-card { background:rgba(255,255,255,0.04); border:1px solid rgba(212,168,67,0.15); border-radius:16px; }
+        .admin-table { width:100%; border-collapse:separate; border-spacing:0; }
+        .admin-table th { background:rgba(212,168,67,0.1); color:#d4a843; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; padding:12px 16px; text-align:left; font-weight:600; }
+        .admin-table th:first-child { border-radius:12px 0 0 0; } .admin-table th:last-child { border-radius:0 12px 0 0; }
+        .admin-table td { padding:12px 16px; border-bottom:1px solid rgba(212,168,67,0.08); color:#c4c8d8; font-size:13px; vertical-align:top; }
+        .admin-table tr:hover td { background:rgba(212,168,67,0.03); }
+        .admin-stat { background:linear-gradient(135deg,rgba(212,168,67,0.08),rgba(212,168,67,0.02)); border:1px solid rgba(212,168,67,0.15); border-radius:16px; padding:20px; text-align:center; }
+        .tab-btn { padding:10px 20px; border-radius:9999px; font-size:13px; font-weight:500; transition:all 0.3s; cursor:pointer; border:1px solid transparent; }
+        .tab-btn.active { background:linear-gradient(135deg,#d4a843,#b8922e); color:#080d1c; }
+        .tab-btn:not(.active) { border-color:rgba(212,168,67,0.2); color:#818dba; }
+        .tab-btn:not(.active):hover { border-color:rgba(212,168,67,0.5); color:#d4a843; }
+        .badge-hadir { background:rgba(34,197,94,0.15); color:#4ade80; padding:3px 10px; border-radius:9999px; font-size:11px; font-weight:600; }
+        .badge-tidak { background:rgba(239,68,68,0.15); color:#f87171; padding:3px 10px; border-radius:9999px; font-size:11px; font-weight:600; }
+        .admin-search { background:rgba(255,255,255,0.05); border:1px solid rgba(212,168,67,0.15); border-radius:12px; padding:10px 16px 10px 40px; color:white; font-size:13px; outline:none; width:100%; transition:border-color 0.3s; }
+        .admin-search:focus { border-color:rgba(212,168,67,0.5); }
+
+        /* WHATSAPP FLOATING */
+        .wa-float { position:fixed; bottom:24px; right:24px; z-index:9990; animation:waPulse 2s infinite; }
+        .wa-float a { display:flex; align-items:center; justify-content:center; width:60px; height:60px; background:#25D366; border-radius:50%; transition:all 0.3s; box-shadow:0 4px 20px rgba(37,211,102,0.4); }
+        .wa-float a:hover { transform:scale(1.1); box-shadow:0 6px 30px rgba(37,211,102,0.6); }
+        .wa-tooltip { position:absolute; right:72px; top:50%; transform:translateY(-50%); background:white; color:#111; padding:8px 16px; border-radius:10px; font-size:13px; font-weight:500; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity 0.3s; box-shadow:0 4px 15px rgba(0,0,0,0.15); }
+        .wa-float:hover .wa-tooltip { opacity:1; }
+    </style>
+</head>
+<body class="bg-navy-900 text-white overflow-x-hidden">
+
+    <!-- WhatsApp Floating Button -->
+    <div class="wa-float">
+        <div class="wa-tooltip">Chat Panitia</div>
+        <a href="https://wa.me/6285317691903?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20wisuda%20Al-Mukhlis" target="_blank" rel="noopener noreferrer">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-overlay">
+        <div class="min-h-screen p-4 md:p-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <div><h2 class="font-display text-2xl md:text-3xl font-semibold gold-gradient">Admin Panel</h2><p class="text-navy-400 text-sm mt-1">Pondok Pesantren Al-Mukhlis — Wisuda 2026</p></div>
+                    <button onclick="closeAdmin()" class="w-10 h-10 rounded-full bg-navy-800 border border-gold-500/10 flex items-center justify-center hover:border-gold-500/30 transition-all"><span class="iconify text-navy-400" data-icon="lucide:x" data-width="20"></span></button>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" id="adminStats"></div>
+                <div class="flex gap-3 mb-6 overflow-x-auto pb-2">
+                    <button class="tab-btn active" onclick="switchTab('rsvp')"><span class="iconify inline -mt-0.5 mr-1" data-icon="lucide:clipboard-list" data-width="14"></span>Daftar Hadir</button>
+                    <button class="tab-btn" onclick="switchTab('messages')"><span class="iconify inline -mt-0.5 mr-1" data-icon="lucide:message-square" data-width="14"></span>Ucapan & Doa</button>
+                </div>
+                <div class="flex flex-col md:flex-row gap-4 mb-6">
+                    <div class="relative flex-1"><span class="iconify absolute left-3 top-1/2 -translate-y-1/2 text-navy-500" data-icon="lucide:search" data-width="16"></span><input type="text" id="adminSearch" placeholder="Cari nama, kelas..." class="admin-search" oninput="renderAdminContent()"></div>
+                    <div class="flex gap-3">
+                        <button onclick="exportCSV('rsvp')" class="btn-outline-gold text-xs py-2 px-4 flex items-center gap-1.5"><span class="iconify" data-icon="lucide:download" data-width="14"></span>Export RSVP</button>
+                        <button onclick="exportCSV('messages')" class="btn-outline-gold text-xs py-2 px-4 flex items-center gap-1.5"><span class="iconify" data-icon="lucide:download" data-width="14"></span>Export Pesan</button>
+                    </div>
+                </div>
+                <div id="adminContent" class="admin-card overflow-hidden"></div>
+                <div class="mt-8 text-center"><p class="text-navy-600 text-xs">Data disimpan di localStorage browser. Gunakan Export untuk backup.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login -->
+    <div id="adminLogin" class="fixed inset-0 bg-navy-900/95 z-[19999] flex items-center justify-center" style="display:none;">
+        <div class="admin-card p-8 max-w-sm w-full mx-4">
+            <div class="text-center mb-6"><div class="w-14 h-14 rounded-full bg-gold-500/10 flex items-center justify-center mx-auto mb-4"><span class="iconify text-gold-400" data-icon="lucide:shield-check" data-width="24"></span></div><h3 class="font-display text-xl font-semibold mb-1">Admin Login</h3><p class="text-navy-400 text-sm">Masukkan password untuk akses panel</p></div>
+            <div class="space-y-4">
+                <input type="password" id="adminPassword" placeholder="Password" class="admin-search pl-4" onkeydown="if(event.key==='Enter')verifyAdmin()">
+                <div id="adminError" class="text-red-400 text-xs hidden">Password salah!</div>
+                <button onclick="verifyAdmin()" class="btn-gold w-full text-sm">Masuk</button>
+                <button onclick="closeAdminLogin()" class="text-navy-400 text-sm hover:text-navy-200 transition-colors w-full text-center">Batal</button>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gold-500/10"><p class="text-navy-600 text-[10px] text-center">Default: <code class="text-navy-400 bg-navy-800 px-1.5 py-0.5 rounded">wisuda2026</code></p></div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()"><button class="absolute top-6 right-6 text-white/70 hover:text-white z-10" onclick="closeLightbox()"><span class="iconify" data-icon="lucide:x" data-width="28"></span></button><img id="lightboxImg" src="" alt="Preview"></div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">Pesan terkirim!</div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#hero" class="font-display text-base md:text-lg text-gold-400 font-semibold tracking-wide">Al-Mukhlis</a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#hero" class="text-sm text-navy-200 hover:text-gold-400 transition-colors">Beranda</a>
+                <a href="#detail" class="text-sm text-navy-200 hover:text-gold-400 transition-colors">Detail</a>
+                <a href="#lokasi" class="text-sm text-navy-200 hover:text-gold-400 transition-colors">Lokasi</a>
+                <a href="#agenda" class="text-sm text-navy-200 hover:text-gold-400 transition-colors">Agenda</a>
+                <a href="#galeri" class="text-sm text-navy-200 hover:text-gold-400 transition-colors">Galeri</a>
+                <a href="#kontak" class="text-sm text-navy-200 hover:text-gold-400 transition-colors">Kontak</a>
+                <a href="#rsvp" class="btn-gold text-xs py-2 px-5">Konfirmasi Hadir</a>
+            </div>
+            <button class="md:hidden text-gold-400" onclick="toggleMenu()"><span class="iconify" data-icon="lucide:menu" data-width="24"></span></button>
+        </div>
+        <div id="mobileMenu" class="md:hidden hidden nav-blur bg-navy-900/95 border-t border-gold-500/10">
+            <div class="px-6 py-4 flex flex-col gap-4">
+                <a href="#hero" onclick="toggleMenu()" class="text-sm text-navy-200 hover:text-gold-400 py-2">Beranda</a>
+                <a href="#detail" onclick="toggleMenu()" class="text-sm text-navy-200 hover:text-gold-400 py-2">Detail</a>
+                <a href="#lokasi" onclick="toggleMenu()" class="text-sm text-navy-200 hover:text-gold-400 py-2">Lokasi</a>
+                <a href="#agenda" onclick="toggleMenu()" class="text-sm text-navy-200 hover:text-gold-400 py-2">Agenda</a>
+                <a href="#galeri" onclick="toggleMenu()" class="text-sm text-navy-200 hover:text-gold-400 py-2">Galeri</a>
+                <a href="#kontak" onclick="toggleMenu()" class="text-sm text-navy-200 hover:text-gold-400 py-2">Kontak</a>
+                <a href="#rsvp" onclick="toggleMenu()" class="btn-gold text-xs py-2 px-5 text-center">Konfirmasi Hadir</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden islamic-pattern">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-20 left-10 w-2 h-2 bg-gold-400 rounded-full animate-sparkle"></div>
+            <div class="absolute top-40 right-20 w-1.5 h-1.5 bg-gold-300 rounded-full animate-sparkle delay-300"></div>
+            <div class="absolute top-60 left-1/4 w-1 h-1 bg-gold-500 rounded-full animate-sparkle delay-500"></div>
+            <div class="absolute bottom-40 right-1/3 w-2 h-2 bg-gold-400 rounded-full animate-sparkle delay-200"></div>
+            <div class="absolute -top-32 -right-32 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-burgundy-800/10 rounded-full blur-3xl"></div>
+        </div>
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <div class="animate-fade-up opacity-0 mb-5"><span class="text-gold-400 text-xs tracking-[0.3em] uppercase font-medium">The Graduation Day</span></div>
+            <div class="animate-fade-up opacity-0 delay-100 mb-8"><div class="inline-flex items-center justify-center w-20 h-20 rounded-full border border-gold-500/20 bg-gold-500/5 animate-float"><span class="iconify text-gold-400" data-icon="lucide:graduation-cap" data-width="36"></span></div></div>
+            <div class="animate-fade-up opacity-0 delay-200 mb-3"><span class="font-display text-7xl md:text-9xl font-bold gold-gradient">2026</span></div>
+            <h1 class="animate-fade-up opacity-0 delay-300 font-display text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight mb-2">Wisuda Kelas XII</h1>
+            <p class="animate-fade-up opacity-0 delay-300 text-burgundy-300 font-display text-lg md:text-2xl italic mb-5">Pondok Pesantren Al-Mukhlis</p>
+            <div class="animate-fade-up opacity-0 delay-400 flex flex-col items-center gap-2 mb-8">
+                <p class="text-navy-300 text-lg md:text-xl">Perayaan Kelulusan &amp; Pelepasan Santri Kelas XII</p>
+                <p class="text-gold-400 font-display text-xl md:text-2xl italic">Sabtu, 27 Juni 2026</p>
+                <p class="text-navy-400 text-sm flex items-center gap-1.5"><span class="iconify" data-icon="lucide:map-pin" data-width="14"></span>Aula Sofyan, Bandung</p>
+            </div>
+            <div class="animate-fade-up opacity-0 delay-500 mb-10">
+                <p class="text-xs text-navy-400 uppercase tracking-[0.2em] mb-4">Menuju Hari Perayaan</p>
+                <div class="flex items-center justify-center gap-3 md:gap-6">
+                    <div class="card-glass rounded-2xl px-4 py-3 md:px-6 md:py-4 min-w-[70px] md:min-w-[90px]"><div id="countDays" class="font-display text-2xl md:text-4xl font-bold gold-gradient">---</div><div class="text-[10px] md:text-xs text-navy-400 uppercase tracking-wider mt-1">Hari</div></div>
+                    <span class="text-gold-500 text-xl font-light">:</span>
+                    <div class="card-glass rounded-2xl px-4 py-3 md:px-6 md:py-4 min-w-[70px] md:min-w-[90px]"><div id="countHours" class="font-display text-2xl md:text-4xl font-bold gold-gradient">--</div><div class="text-[10px] md:text-xs text-navy-400 uppercase tracking-wider mt-1">Jam</div></div>
+                    <span class="text-gold-500 text-xl font-light">:</span>
+                    <div class="card-glass rounded-2xl px-4 py-3 md:px-6 md:py-4 min-w-[70px] md:min-w-[90px]"><div id="countMinutes" class="font-display text-2xl md:text-4xl font-bold gold-gradient">--</div><div class="text-[10px] md:text-xs text-navy-400 uppercase tracking-wider mt-1">Menit</div></div>
+                    <span class="text-gold-500 text-xl font-light">:</span>
+                    <div class="card-glass rounded-2xl px-4 py-3 md:px-6 md:py-4 min-w-[70px] md:min-w-[90px]"><div id="countSeconds" class="font-display text-2xl md:text-4xl font-bold gold-gradient">--</div><div class="text-[10px] md:text-xs text-navy-400 uppercase tracking-wider mt-1">Detik</div></div>
+                </div>
+            </div>
+            <div class="animate-fade-up opacity-0 delay-600 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#rsvp" class="btn-gold">Konfirmasi Kehadiran</a>
+                <a href="#detail" class="btn-outline-gold">Lihat Detail Acara</a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float"><div class="flex flex-col items-center gap-2"><span class="text-[10px] text-navy-500 uppercase tracking-widest">Scroll</span><span class="iconify text-gold-500/50" data-icon="lucide:chevron-down" data-width="20"></span></div></div>
+    </section>
+
+    <!-- Quote -->
+    <section class="py-20 md:py-28 relative" style="background:linear-gradient(to bottom,#080d1c,#0d1225)">
+        <div class="max-w-3xl mx-auto px-6 text-center scroll-animate">
+            <div class="text-gold-400 mb-4"><span class="iconify" data-icon="lucide:book-open" data-width="36"></span></div>
+            <p class="font-display text-2xl md:text-3xl text-gold-400 mb-6" dir="rtl">يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ</p>
+            <blockquote class="font-display text-lg md:text-xl text-navy-200 italic leading-relaxed mb-4">"Allah akan mengangkat derajat orang-orang yang beriman dan berilmu di antaramu beberapa derajat."</blockquote>
+            <cite class="text-sm text-gold-500 not-italic tracking-wide">— QS. Al-Mujadalah: 11</cite>
+            <div class="section-divider max-w-xs mx-auto mt-12"></div>
+        </div>
+    </section>
+
+    <!-- Detail -->
+    <section id="detail" class="py-20 md:py-28 bg-navy-900 relative islamic-pattern">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-animate"><span class="text-xs text-gold-400 uppercase tracking-[0.2em] font-medium">Detail Acara</span><h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-medium mt-3 mb-4">Informasi Wisuda</h2><p class="text-navy-400 max-w-xl mx-auto">Rangkaian acara wisuda dan pelepasan santri kelas XII</p></div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="scroll-animate card-glass rounded-2xl p-8 text-center hover:border-gold-500/30 transition-all group"><div class="w-14 h-14 rounded-full bg-gold-500/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-gold-500/20 transition-colors"><span class="iconify text-gold-400" data-icon="lucide:calendar-days" data-width="24"></span></div><h3 class="font-display text-xl font-semibold mb-2">Hari & Tanggal</h3><p class="text-gold-400 font-display text-2xl font-bold mb-1">Sabtu</p><p class="text-navy-300 text-lg">27 Juni 2026</p></div>
+                <div class="scroll-animate card-glass rounded-2xl p-8 text-center hover:border-gold-500/30 transition-all group"><div class="w-14 h-14 rounded-full bg-gold-500/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-gold-500/20 transition-colors"><span class="iconify text-gold-400" data-icon="lucide:clock-3" data-width="24"></span></div><h3 class="font-display text-xl font-semibold mb-2">Waktu</h3><p class="text-gold-400 font-display text-2xl font-bold mb-1">08.00</p><p class="text-navy-300 text-lg">s/d Selesai</p></div>
+                <div class="scroll-animate card-glass rounded-2xl p-8 text-center hover:border-gold-500/30 transition-all group"><div class="w-14 h-14 rounded-full bg-gold-500/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-gold-500/20 transition-colors"><span class="iconify text-gold-400" data-icon="lucide:building-2" data-width="24"></span></div><h3 class="font-display text-xl font-semibold mb-2">Tempat</h3><p class="text-gold-400 font-display text-lg font-bold mb-1">AULA SOFYAN</p><p class="text-navy-300 text-sm">Bandung, Jawa Barat</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lokasi -->
+    <section id="lokasi" class="py-20 md:py-28 relative" style="background:linear-gradient(to bottom,#0d1225,#131a38)">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-animate"><span class="text-xs text-gold-400 uppercase tracking-[0.2em] font-medium">Lokasi Acara</span><h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-medium mt-3 mb-4">Aula Sofyan</h2></div>
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="scroll-animate map-container aspect-[4/3] md:aspect-auto md:h-[450px]"><iframe src="https://maps.google.com/maps?q=Aula+Sofyan+Bandung&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;border-radius:16px;position:relative;z-index:1;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+                <div class="scroll-animate">
+                    <div class="card-glass rounded-2xl p-8">
+                        <div class="flex items-start gap-4 mb-6"><div class="w-12 h-12 rounded-full bg-gold-500/10 flex items-center justify-center shrink-0"><span class="iconify text-gold-400" data-icon="lucide:building-2" data-width="22"></span></div><div><h3 class="font-display text-xl font-semibold mb-1">AULA SOFYAN</h3><p class="text-navy-400 text-sm">Bandung, Jawa Barat</p></div></div>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center gap-3"><span class="iconify text-gold-500/60" data-icon="lucide:map-pin" data-width="16"></span><span class="text-navy-300 text-sm">Bandung, Jawa Barat</span></div>
+                            <div class="flex items-center gap-3"><span class="iconify text-gold-500/60" data-icon="lucide:car" data-width="16"></span><span class="text-navy-300 text-sm">Parkir tersedia di area sekitar</span></div>
+                            <div class="flex items-center gap-3"><span class="iconify text-gold-500/60" data-icon="lucide:mic" data-width="16"></span><span class="text-navy-300 text-sm">Sound system, proyektor, AC, panggung</span></div>
+                        </div>
+                        <a href="https://maps.app.goo.gl/Sryez76F8oivdhhc6?g_st=ac" target="_blank" class="btn-gold inline-flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:navigation" data-width="16"></span>Buka Google Maps</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agenda -->
+    <section id="agenda" class="py-20 md:py-28 bg-navy-900 relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-animate"><span class="text-xs text-gold-400 uppercase tracking-[0.2em] font-medium">Susunan Acara</span><h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-medium mt-3 mb-4">Agenda Wisuda</h2></div>
+            <div class="space-y-0 relative">
+                <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-gold-500/30 to-transparent"></div>
+                <div class="scroll-animate flex flex-col md:flex-row items-center gap-6 md:gap-12 py-5 relative"><div class="md:w-1/2 md:text-right order-2 md:order-1"><h3 class="font-display text-lg font-semibold mb-1">Pembukaan</h3><p class="text-navy-400 text-sm">Pembacaan Al-Qur'an & pembukaan</p></div><div class="relative z-10 order-1 md:order-2"><div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center"><span class="iconify text-gold-400" data-icon="lucide:book-open" data-width="18"></span></div></div><div class="md:w-1/2 order-3"><span class="text-gold-400 font-display font-bold text-lg">07.30</span></div></div>
+                <div class="scroll-animate flex flex-col md:flex-row items-center gap-6 md:gap-12 py-5 relative"><div class="md:w-1/2 md:text-right order-2 md:order-1"><span class="text-gold-400 font-display font-bold text-lg">08.00</span></div><div class="relative z-10 order-1 md:order-2"><div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center"><span class="iconify text-gold-400" data-icon="lucide:mic-2" data-width="18"></span></div></div><div class="md:w-1/2 order-3"><h3 class="font-display text-lg font-semibold mb-1">Sambutan</h3><p class="text-navy-400 text-sm">Pimpinan Pondok Pesantren Al-Mukhlis & Ketua Panitia</p></div></div>
+                <div class="scroll-animate flex flex-col md:flex-row items-center gap-6 md:gap-12 py-5 relative"><div class="md:w-1/2 md:text-right order-2 md:order-1"><h3 class="font-display text-lg font-semibold mb-1">Pengukuhan Wisudawan</h3><p class="text-navy-400 text-sm">Ikrar wisuda & kenang-kenangan</p></div><div class="relative z-10 order-1 md:order-2"><div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center"><span class="iconify text-gold-400" data-icon="lucide:scroll-text" data-width="18"></span></div></div><div class="md:w-1/2 order-3"><span class="text-gold-400 font-display font-bold text-lg">09.00</span></div></div>
+                <div class="scroll-animate flex flex-col md:flex-row items-center gap-6 md:gap-12 py-5 relative"><div class="md:w-1/2 md:text-right order-2 md:order-1"><span class="text-gold-400 font-display font-bold text-lg">10.00</span></div><div class="relative z-10 order-1 md:order-2"><div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center"><span class="iconify text-gold-400" data-icon="lucide:award" data-width="18"></span></div></div><div class="md:w-1/2 order-3"><h3 class="font-display text-lg font-semibold mb-1">Penghargaan</h3><p class="text-navy-400 text-sm">Santri berprestasi & perpisahan</p></div></div>
+                <div class="scroll-animate flex flex-col md:flex-row items-center gap-6 md:gap-12 py-5 relative"><div class="md:w-1/2 md:text-right order-2 md:order-1"><h3 class="font-display text-lg font-semibold mb-1">Doa Bersama</h3><p class="text-navy-400 text-sm">Doa keselamatan untuk wisudawan</p></div><div class="relative z-10 order-1 md:order-2"><div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center"><span class="iconify text-gold-400" data-icon="lucide:heart-handshake" data-width="18"></span></div></div><div class="md:w-1/2 order-3"><span class="text-gold-400 font-display font-bold text-lg">10.45</span></div></div>
+                <div class="scroll-animate flex flex-col md:flex-row items-center gap-6 md:gap-12 py-5 relative"><div class="md:w-1/2 md:text-right order-2 md:order-1"><span class="text-gold-400 font-display font-bold text-lg">11.00</span></div><div class="relative z-10 order-1 md:order-2"><div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center"><span class="iconify text-gold-400" data-icon="lucide:camera" data-width="18"></span></div></div><div class="md:w-1/2 order-3"><h3 class="font-display text-lg font-semibold mb-1">Foto Bersama</h3></div></div>
+                <div class="scroll-animate flex flex-col md:flex-row items-center gap-6 md:gap-12 py-5 relative"><div class="md:w-1/2 md:text-right order-2 md:order-1"><h3 class="font-display text-lg font-semibold mb-1">Makan Bersama</h3></div><div class="relative z-10 order-1 md:order-2"><div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center"><span class="iconify text-gold-400" data-icon="lucide:utensils" data-width="18"></span></div></div><div class="md:w-1/2 order-3"><span class="text-gold-400 font-display font-bold text-lg">12.00</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dress Code -->
+    <section class="py-20 md:py-28 relative" style="background:linear-gradient(to bottom,#131a38,#0d1225)">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-animate"><span class="text-xs text-gold-400 uppercase tracking-[0.2em] font-medium">Panduan Berpakaian</span><h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-medium mt-3 mb-4">Dress Code</h2></div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="scroll-animate rounded-2xl p-8 text-center" style="background:linear-gradient(135deg,rgba(123,29,58,0.15),rgba(155,35,64,0.08));border:1px solid rgba(123,29,58,0.3);">
+                    <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5" style="background:linear-gradient(135deg,#7B1D3A,#9b2340);"><span class="iconify text-white" data-icon="lucide:shirt" data-width="32"></span></div>
+                    <span class="burgundy-badge mb-3">Wajib</span><h3 class="font-display text-xl font-semibold mb-4">Wisudawan</h3>
+                    <ul class="space-y-3 text-navy-300 text-sm text-left max-w-xs mx-auto"><li class="flex items-start gap-3"><span class="iconify mt-0.5 shrink-0" style="color:#9b2340;" data-icon="lucide:check" data-width="14"></span><span><strong class="text-burgundy-300">Jas burgundy</strong></span></li><li class="flex items-start gap-3"><span class="iconify mt-0.5 shrink-0" style="color:#9b2340;" data-icon="lucide:check" data-width="14"></span><span>Celana hitam + Kemeja putih</span></li><li class="flex items-start gap-3"><span class="iconify mt-0.5 shrink-0" style="color:#9b2340;" data-icon="lucide:check" data-width="14"></span><span>Sepatu formal hitam</span></li><li class="flex items-start gap-3"><span class="iconify mt-0.5 shrink-0" style="color:#9b2340;" data-icon="lucide:check" data-width="14"></span><span>Topi wisuda (disediakan)</span></li></ul>
+                    <div class="mt-6 flex items-center justify-center gap-3"><div class="w-8 h-8 rounded-full border-2 border-white/20" style="background:#7B1D3A;"></div><span class="text-xs text-navy-400">Burgundy</span></div>
+                </div>
+                <div class="scroll-animate card-glass rounded-2xl p-8 text-center hover:border-gold-500/30 transition-all">
+                    <div class="w-20 h-20 rounded-full bg-navy-800 border border-gold-500/20 flex items-center justify-center mx-auto mb-5"><span class="iconify text-gold-400" data-icon="lucide:users" data-width="32"></span></div>
+                    <span class="inline-block text-[11px] bg-gold-500/10 text-gold-400 px-3 py-1 rounded-full mb-3">Bebas</span><h3 class="font-display text-xl font-semibold mb-4">Tamu Undangan</h3>
+                    <ul class="space-y-3 text-navy-300 text-sm text-left max-w-xs mx-auto"><li class="flex items-start gap-3"><span class="iconify text-gold-500 mt-0.5 shrink-0" data-icon="lucide:check" data-width="14"></span><span>Berbusana rapi dan sopan</span></li><li class="flex items-start gap-3"><span class="iconify text-gold-500 mt-0.5 shrink-0" data-icon="lucide:check" data-width="14"></span><span>Bebas memilih pakaian</span></li><li class="flex items-start gap-3"><span class="iconify text-gold-500 mt-0.5 shrink-0" data-icon="lucide:check" data-width="14"></span><span>Dianjurkan menutup aurat</span></li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="py-20 md:py-28 bg-navy-900 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-animate"><span class="text-xs text-gold-400 uppercase tracking-[0.2em] font-medium">Momen Berharga</span><h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-medium mt-3 mb-4">Galeri Kenangan</h2></div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+                <div class="scroll-animate overflow-hidden rounded-2xl aspect-square cursor-pointer" onclick="openLightbox(this.querySelector('img').src)"><img src="https://z-cdn-media.chatglm.cn/files/ba65f712-f273-40c1-b907-e58cf6f03131.jpg?auth_key=1881327372-1819555fccb94af7b91b5eb898f3444d-0-5e8f79b1305e611f739b658b7164440d" class="gallery-img w-full h-full object-cover"></div>
+                <div class="scroll-animate overflow-hidden rounded-2xl aspect-square md:row-span-2 cursor-pointer" onclick="openLightbox(this.querySelector('img').src)"><img src="https://z-cdn-media.chatglm.cn/files/d63447e1-59c2-4dac-8722-a87f5c586cca.jpg?auth_key=1881327372-478ea381932449cebbb496ec7e56f511-0-1612b15a919b1c48e063408d714db139" class="gallery-img w-full h-full object-cover"></div>
+                <div class="scroll-animate overflow-hidden rounded-2xl aspect-square cursor-pointer" onclick="openLightbox(this.querySelector('img').src)"><img src="https://z-cdn-media.chatglm.cn/files/79192a7d-79ec-4c93-bce7-b2767dc70ec0.jpg?auth_key=1881327372-cf25cc71856d4949b131551c57e58a0c-0-c6f86121df83f25327029f2b0f6b90e6" class="gallery-img w-full h-full object-cover"></div>
+                <div class="scroll-animate overflow-hidden rounded-2xl aspect-square cursor-pointer" onclick="openLightbox(this.querySelector('img').src)"><img src="https://z-cdn-media.chatglm.cn/files/72214c05-7f69-482d-bede-6e59bba44b5d.jpg?auth_key=1881327372-7f9ca1e1889246d8a9e31410d8b7a8bd-0-1cc102131f165b6ddd4d091e2a958cac" class="gallery-img w-full h-full object-cover"></div>
+                <div class="scroll-animate overflow-hidden rounded-2xl aspect-square cursor-pointer" onclick="openLightbox(this.querySelector('img').src)"><img src="https://z-cdn-media.chatglm.cn/files/6be6cdc9-1855-4a1b-8623-d6a557c13518.jpg?auth_key=1881327372-79e258689f834cf89674f68c36cc060a-0-f46c7388ce6e3e153edfb8f472a4f2c7" class="gallery-img w-full h-full object-cover"></div>
+                <div class="scroll-animate overflow-hidden rounded-2xl aspect-[2/1] md:aspect-auto md:col-span-2 cursor-pointer" onclick="openLightbox(this.querySelector('img').src)"><img src="https://z-cdn-media.chatglm.cn/files/133d57a1-c793-4c71-b751-51c2867518e3.jpg?auth_key=1881327372-c1483b6927454e93a33cba94d8adc49c-0-a1598f71fb0818420295fdfd461eb65d" class="gallery-img w-full h-full object-cover"></div>
+                <div class="scroll-animate overflow-hidden rounded-2xl aspect-square cursor-pointer" onclick="openLightbox(this.querySelector('img').src)"><img src="https://z-cdn-media.chatglm.cn/files/0fbf5984-84fe-48c1-84ff-58c1b8608ac8.jpg?auth_key=1881327372-a230c3f0e43f4b8989d609d71aa9002f-0-82aa08a4cc6f6f1279e085a802ddb73e" class="gallery-img w-full h-full object-cover"></div>
+                <div class="scroll-animate overflow-hidden rounded-2xl aspect-square cursor-pointer" onclick="openLightbox(this.querySelector('img').src)"><img src="https://z-cdn-media.chatglm.cn/files/60726b57-aeb8-4dce-8e0b-767734a3200c.jpg?auth_key=1881327372-2bf97c1be47342a694f7819afd1a51cf-0-369d1f52441ed749b0e5fba018e9490d" class="gallery-img w-full h-full object-cover"></div>
+                <div class="scroll-animate overflow-hidden rounded-2xl aspect-square cursor-pointer" onclick="openLightbox(this.querySelector('img').src)"><img src="https://z-cdn-media.chatglm.cn/files/abb59241-7b53-4707-8bce-cd16d1ac8e55.jpg?auth_key=1881327372-94ea50a9f90644d09d021ccc6a43511d-0-cd9bb90102832213ab4e05e857b027bd" class="gallery-img w-full h-full object-cover"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP -->
+    <section id="rsvp" class="py-20 md:py-28 relative" style="background:linear-gradient(to bottom,#0d1225,#131a38)">
+        <div class="max-w-2xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-animate"><span class="text-xs text-gold-400 uppercase tracking-[0.2em] font-medium">Konfirmasi</span><h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-medium mt-3 mb-4">RSVP</h2><p class="text-navy-400">Konfirmasikan kehadiranmu pada hari perayaan wisuda</p></div>
+            <div class="scroll-animate card-glass rounded-2xl p-8 md:p-10">
+                <form id="rsvpForm" onsubmit="submitRSVP(event)">
+                    <div class="space-y-6">
+                        <div><label class="block text-sm text-navy-300 mb-2">Nama Lengkap <span class="text-gold-400">*</span></label><input type="text" id="rsvpName" required placeholder="Masukkan nama lengkap" class="w-full bg-navy-800/50 border border-gold-500/10 rounded-xl px-4 py-3 text-white placeholder-navy-600 focus:outline-none focus:border-gold-500/40 focus:ring-1 focus:ring-gold-500/20 transition-colors text-sm"></div>
+                        <div><label class="block text-sm text-navy-300 mb-2">Kelas / Asal <span class="text-gold-400">*</span></label><input type="text" id="rsvpClass" required placeholder="XII IPA 1 / Orang Tua / Wali Santri" class="w-full bg-navy-800/50 border border-gold-500/10 rounded-xl px-4 py-3 text-white placeholder-navy-600 focus:outline-none focus:border-gold-500/40 focus:ring-1 focus:ring-gold-500/20 transition-colors text-sm"></div>
+                        <div><label class="block text-sm text-navy-300 mb-2">Konfirmasi Kehadiran <span class="text-gold-400">*</span></label><div class="grid grid-cols-2 gap-3"><label class="cursor-pointer"><input type="radio" name="attendance" value="hadir" class="hidden peer" required><div class="peer-checked:border-gold-400 peer-checked:bg-gold-500/10 peer-checked:text-gold-400 border border-gold-500/10 rounded-xl py-3 text-center text-navy-400 text-sm transition-all hover:border-gold-500/30"><span class="iconify inline-block mr-1" data-icon="lucide:check-circle" data-width="16"></span>Hadir</div></label><label class="cursor-pointer"><input type="radio" name="attendance" value="tidak" class="hidden peer"><div class="peer-checked:border-gold-400 peer-checked:bg-gold-500/10 peer-checked:text-gold-400 border border-gold-500/10 rounded-xl py-3 text-center text-navy-400 text-sm transition-all hover:border-gold-500/30"><span class="iconify inline-block mr-1" data-icon="lucide:x-circle" data-width="16"></span>Tidak Hadir</div></label></div></div>
+                        <div><label class="block text-sm text-navy-300 mb-2">Jumlah Tamu</label><select id="rsvpGuests" class="w-full bg-navy-800/50 border border-gold-500/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500/40 transition-colors text-sm"><option value="1">1 Orang</option><option value="2">2 Orang</option><option value="3">3 Orang</option><option value="4">4 Orang</option></select></div>
+                        <div><label class="block text-sm text-navy-300 mb-2">Ucapan & Doa</label><textarea id="rsvpMessage" rows="3" placeholder="Tulis ucapan dan doa..." class="w-full bg-navy-800/50 border border-gold-500/10 rounded-xl px-4 py-3 text-white placeholder-navy-600 focus:outline-none focus:border-gold-500/40 transition-colors text-sm resize-none"></textarea></div>
+                        <button type="submit" class="btn-gold w-full text-center flex items-center justify-center gap-2"><span class="iconify" data-icon="lucide:send" data-width="16"></span>Kirim Konfirmasi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ucapan -->
+    <section id="ucapan" class="py-20 md:py-28 bg-navy-900 relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-animate"><span class="text-xs text-gold-400 uppercase tracking-[0.2em] font-medium">Ucapan & Doa</span><h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-medium mt-3 mb-4">Pesan untuk Wisudawan</h2></div>
+            <div id="messageBoard" class="grid md:grid-cols-2 gap-4 mb-8"></div>
+            <div class="text-center"><a href="#rsvp" class="btn-outline-gold inline-flex items-center gap-2 text-sm"><span class="iconify" data-icon="lucide:pen-line" data-width="16"></span>Tulis Ucapan</a></div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION KONTAK BARU ============ -->
+    <section id="kontak" class="py-20 md:py-28 relative" style="background:linear-gradient(to bottom,#0d1225,#131a38)">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-animate">
+                <span class="text-xs text-gold-400 uppercase tracking-[0.2em] font-medium">Hubungi Kami</span>
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-medium mt-3 mb-4">Kontak Panitia</h2>
+                <p class="text-navy-400">Ada pertanyaan? Jangan ragu untuk menghubungi panitia wisuda</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/6285317691903?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20wisuda%20Al-Mukhlis" target="_blank" rel="noopener noreferrer" class="scroll-animate card-glass rounded-2xl p-6 text-center hover:border-green-500/30 transition-all duration-300 group">
+                    <div class="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-green-500/20 transition-colors">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold mb-1">WhatsApp</h3>
+                    <p class="text-green-400 text-sm font-medium">+62 853-1769-1903</p>
+                    <p class="text-navy-500 text-xs mt-2">Klik untuk chat langsung</p>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com/ponpesalmukhlis_official" target="_blank" rel="noopener noreferrer" class="scroll-animate card-glass rounded-2xl p-6 text-center hover:border-pink-500/30 transition-all duration-300 group">
+                    <div class="w-16 h-16 rounded-full bg-pink-500/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-pink-500/20 transition-colors">
+                        <span class="iconify text-pink-400" data-icon="lucide:instagram" data-width="28"></span>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold mb-1">Instagram</h3>
+                    <p class="text-pink-400 text-sm font-medium">@ponpesalmukhlis_official</p>
+                    <p class="text-navy-500 text-xs mt-2">Follow untuk update terbaru</p>
+                </a>
+
+                <!-- TikTok -->
+                <a href="https://tiktok.com/@pondokpesantrenalmukhlis" target="_blank" rel="noopener noreferrer" class="scroll-animate card-glass rounded-2xl p-6 text-center hover:border-cyan-500/30 transition-all duration-300 group">
+                    <div class="w-16 h-16 rounded-full bg-cyan-500/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-cyan-500/20 transition-colors">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="#22d3ee"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V12.8a8.28 8.28 0 005.58 2.15V11.5a4.81 4.81 0 01-3.77-1.83V6.69h3.77z"/></svg>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold mb-1">TikTok</h3>
+                    <p class="text-cyan-400 text-sm font-medium">@pondokpesantrenalmukhlis</p>
+                    <p class="text-navy-500 text-xs mt-2">Watch momen pesantren</p>
+                </a>
+            </div>
+
+            <div class="scroll-animate mt-10 text-center">
+                <a href="https://wa.me/6285317691903?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20wisuda%20Al-Mukhlis" target="_blank" class="btn-gold inline-flex items-center gap-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#080d1c"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Chat via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="py-20 md:py-28 relative overflow-hidden islamic-pattern" style="background:linear-gradient(to bottom,#131a38,#080d1c)">
+        <div class="absolute inset-0 pointer-events-none"><div class="absolute top-20 left-10 w-2 h-2 bg-gold-400 rounded-full animate-sparkle"></div><div class="absolute top-40 right-20 w-1.5 h-1.5 bg-gold-300 rounded-full animate-sparkle delay-300"></div></div>
+        <div class="max-w-3xl mx-auto px-6 text-center scroll-animate">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full border border-gold-500/20 bg-gold-500/5 mb-8"><span class="iconify text-gold-400" data-icon="lucide:sparkles" data-width="36"></span></div>
+            <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-medium mb-6">Selamat Wisuda,<br><span class="gold-gradient">Santri Al-Mukhlis!</span></h2>
+            <p class="text-navy-300 text-lg leading-relaxed mb-4">Ilmu yang kalian dapatkan di Pondok Pesantren Al-Mukhlis adalah cahaya yang tak akan pernah padam.</p>
+            <p class="text-navy-400 text-sm italic font-display mb-2">"Barangsiapa menempuh suatu jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga."</p>
+            <p class="text-navy-500 text-xs not-italic mb-10">— HR. Muslim</p>
+            <div class="section-divider max-w-xs mx-auto mb-10"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 border-t border-gold-500/10 py-10">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-2 mb-2"><span class="iconify text-gold-400" data-icon="lucide:graduation-cap" data-width="20"></span><span class="font-display text-gold-400 font-semibold">Pondok Pesantren Al-Mukhlis</span></div>
+            <p class="text-navy-500 text-sm mb-6">Wisuda Kelas XII — 27 Juni 2026</p>
+            
+            <!-- Social & Contact -->
+            <div class="flex items-center justify-center gap-4 mb-4">
+                <a href="https://wa.me/6285317691903" target="_blank" class="w-9 h-9 rounded-full bg-navy-800 border border-gold-500/10 flex items-center justify-center hover:border-green-500/30 hover:bg-green-500/10 transition-all" title="WhatsApp">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#818dba"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </a>
+                <a href="https://instagram.com/ponpesalmukhlis_official" target="_blank" class="w-9 h-9 rounded-full bg-navy-800 border border-gold-500/10 flex items-center justify-center hover:border-pink-500/30 hover:bg-pink-500/10 transition-all" title="Instagram">
+                    <span class="iconify text-navy-400" data-icon="lucide:instagram" data-width="16"></span>
+                </a>
+                <a href="https://tiktok.com/@pondokpesantrenalmukhlis" target="_blank" class="w-9 h-9 rounded-full bg-navy-800 border border-gold-500/10 flex items-center justify-center hover:border-cyan-500/30 hover:bg-cyan-500/10 transition-all" title="TikTok">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#818dba"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V12.8a8.28 8.28 0 005.58 2.15V11.5a4.81 4.81 0 01-3.77-1.83V6.69h3.77z"/></svg>
+                </a>
+                <!-- Admin Button -->
+                <button onclick="openAdminLogin()" class="w-9 h-9 rounded-full bg-navy-800 border border-gold-500/10 flex items-center justify-center hover:border-gold-500/30 hover:bg-gold-500/10 transition-all group" title="Admin Panel">
+                    <span class="iconify text-navy-400 group-hover:text-gold-400 transition-colors" data-icon="lucide:shield" data-width="16"></span>
+                </button>
+            </div>
+            
+            <!-- Contact Info Text -->
+            <div class="flex flex-col items-center gap-1 mb-6 text-xs">
+                <a href="https://wa.me/6285317691903" target="_blank" class="text-navy-500 hover:text-green-400 transition-colors flex items-center gap-1.5">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    +62 853-1769-1903
+                </a>
+                <a href="https://instagram.com/ponpesalmukhlis_official" target="_blank" class="text-navy-500 hover:text-pink-400 transition-colors flex items-center gap-1.5">
+                    <span class="iconify" data-icon="lucide:instagram" data-width="12"></span>
+                    ponpesalmukhlis_official
+                </a>
+                <a href="https://tiktok.com/@pondokpesantrenalmukhlis" target="_blank" class="text-navy-500 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V12.8a8.28 8.28 0 005.58 2.15V11.5a4.81 4.81 0 01-3.77-1.83V6.69h3.77z"/></svg>
+                    pondokpesantrenalmukhlis
+                </a>
+            </div>
+            
+            <p class="text-navy-700 text-xs">&copy; 2026 Pondok Pesantren Al-Mukhlis</p>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown
+        function updateCountdown(){const t=new Date('2026-06-27T08:00:00+07:00').getTime(),n=new Date().getTime(),d=t-n;if(d<=0){document.getElementById('countDays').textContent='0';document.getElementById('countHours').textContent='0';document.getElementById('countMinutes').textContent='0';document.getElementById('countSeconds').textContent='0';return}document.getElementById('countDays').textContent=Math.floor(d/(1e3*60*60*24));document.getElementById('countHours').textContent=String(Math.floor(d%(1e3*60*60*24)/(1e3*60*60))).padStart(2,'0');document.getElementById('countMinutes').textContent=String(Math.floor(d%(1e3*60*60)/(1e3*60))).padStart(2,'0');document.getElementById('countSeconds').textContent=String(Math.floor(d%(1e3*60))/1e3).padStart(2,'0')}
+        updateCountdown();setInterval(updateCountdown,1e3);
+
+        // Navbar
+        window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');window.scrollY>80?n.classList.add('nav-blur','bg-navy-900/90','border-b','border-gold-500/10'):n.classList.remove('nav-blur','bg-navy-900/90','border-b','border-gold-500/10')});
+        function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('hidden')}
+
+        // Scroll
+        const observer=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*100);observer.unobserve(e.target)}})},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+        document.querySelectorAll('.scroll-animate').forEach(el=>observer.observe(el));
+
+        // Lightbox
+        function openLightbox(s){document.getElementById('lightboxImg').src=s;document.getElementById('lightbox').classList.add('active');document.body.style.overflow='hidden'}
+        function closeLightbox(){document.getElementById('lightbox').classList.remove('active');document.body.style.overflow=''}
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();closeAdmin()}});
+
+        // Toast
+        function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3e3)}
+
+        // Confetti
+        function launchConfetti(){const c=['#d4a843','#f3dda1','#7B1D3A','#25D366','#ffffff'];for(let i=0;i<50;i++){const e=document.createElement('div');e.className='confetti-piece';e.style.left=Math.random()*100+'vw';e.style.backgroundColor=c[Math.floor(Math.random()*c.length)];e.style.width=(Math.random()*8+5)+'px';e.style.height=(Math.random()*8+5)+'px';e.style.borderRadius=Math.random()>0.5?'50%':'0';e.style.animationDuration=(Math.random()*2+2)+'s';e.style.animationDelay=(Math.random()*1)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4e3)}}
+
+        // RSVP
+        function submitRSVP(e){e.preventDefault();const name=document.getElementById('rsvpName').value.trim(),kelas=document.getElementById('rsvpClass').value.trim(),attendance=document.querySelector('input[name="attendance"]:checked'),guests=document.getElementById('rsvpGuests').value,message=document.getElementById('rsvpMessage').value.trim();if(!name||!kelas||!attendance){showToast('⚠️ Mohon lengkapi field wajib');return}const d={name,kelas,attendance:attendance.value,guests,message,timestamp:new Date().toISOString()};let r=JSON.parse(localStorage.getItem('wisuda_rsvp')||'[]');r.push(d);localStorage.setItem('wisuda_rsvp',JSON.stringify(r));if(message){let m=JSON.parse(localStorage.getItem('wisuda_messages')||'[]');m.unshift({name,kelas,message,timestamp:d.timestamp});localStorage.setItem('wisuda_messages',JSON.stringify(m));renderMessages()}if(attendance.value==='hadir'){launchConfetti();showToast('🎉 Konfirmasi kehadiran dicatat!')}else{showToast('📝 Terima kasih atas konfirmasinya')}document.getElementById('rsvpForm').reset()}
+
+        // Messages
+        function renderMessages(){const b=document.getElementById('messageBoard');let m=JSON.parse(localStorage.getItem('wisuda_messages')||'[]');const d=[{name:'KH. Muhammad Arif',kelas:'Pimpinan Pondok Pesantren Al-Mukhlis',message:'Selamat wisuda santri-santriku! Jadilah penerang umat. Barakallahu fiikum! 🕌✨',timestamp:'2026-06-20T10:00:00'},{name:'Ustadzah Fatimah',kelas:'Asatidzah Kelas XII',message:'Bangga melihat kalian tumbuh menjadi santri berilmu & berakhlak mulia. 🤲',timestamp:'2026-06-19T14:00:00'},{name:'Ahmad Hafizh',kelas:'XII IPA 1',message:'Alhamdulillah wisuda! Terima kasih semua kenangan di Al-Mukhlis! 🌟',timestamp:'2026-06-21T09:00:00'},{name:'Siti Aisyah',kelas:'XII IPS 2',message:'Tetap istiqamah dan jangan berhenti menuntut ilmu! 🚀',timestamp:'2026-06-22T11:00:00'}];const a=[...m,...d];b.innerHTML=a.map(msg=>`<div class="card-glass rounded-xl p-5 hover:border-gold-500/20 transition-all"><div class="flex items-start gap-3 mb-3"><div class="w-9 h-9 rounded-full bg-gold-500/10 flex items-center justify-center shrink-0"><span class="text-gold-400 text-xs font-bold">${msg.name.charAt(0)}</span></div><div><h4 class="text-sm font-semibold text-white">${msg.name}</h4><p class="text-[11px] text-navy-500">${msg.kelas}</p></div></div><p class="text-navy-300 text-sm leading-relaxed">${msg.message}</p></div>`).join('')}
+        renderMessages();
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+
+        // ===== ADMIN =====
+        const ADMIN_PASSWORD='wisuda2026';let currentTab='rsvp';
+        function openAdminLogin(){document.getElementById('adminLogin').style.display='flex';document.getElementById('adminPassword').value='';document.getElementById('adminError').classList.add('hidden');setTimeout(()=>document.getElementById('adminPassword').focus(),100)}
+        function closeAdminLogin(){document.getElementById('adminLogin').style.display='none'}
+        function verifyAdmin(){if(document.getElementById('adminPassword').value===ADMIN_PASSWORD){closeAdminLogin();openAdmin()}else{document.getElementById('adminError').classList.remove('hidden');document.getElementById('adminPassword').value='';document.getElementById('adminPassword').focus()}}
+        function openAdmin(){document.getElementById('adminPanel').classList.add('active');document.body.style.overflow='hidden';renderAdminStats();renderAdminContent()}
+        function closeAdmin(){document.getElementById('adminPanel').classList.remove('active');document.body.style.overflow=''}
+        function switchTab(t){currentTab=t;document.querySelectorAll('.tab-btn').forEach((b,i)=>{b.classList.toggle('active',(i===0&&t==='rsvp')||(i===1&&t==='messages'))});renderAdminContent()}
+        function renderAdminStats(){const r=JSON.parse(localStorage.getItem('wisuda_rsvp')||'[]'),h=r.filter(r=>r.attendance==='hadir').length,t=r.filter(r=>r.attendance==='tidak').length,g=r.filter(r=>r.attendance==='hadir').reduce((s,r)=>s+parseInt(r.guests||1),0);document.getElementById('adminStats').innerHTML=`<div class="admin-stat"><div class="text-2xl font-bold text-gold-400 font-display">${r.length}</div><div class="text-xs text-navy-400 mt-1">Total RSVP</div></div><div class="admin-stat"><div class="text-2xl font-bold text-green-400 font-display">${h}</div><div class="text-xs text-navy-400 mt-1">Hadir</div></div><div class="admin-stat"><div class="text-2xl font-bold text-red-400 font-display">${t}</div><div class="text-xs text-navy-400 mt-1">Tidak Hadir</div></div><div class="admin-stat"><div class="text-2xl font-bold text-blue-400 font-display">${g}</div><div class="text-xs text-navy-400 mt-1">Est. Tamu</div></div>`}
+        function renderAdminContent(){const s=(document.getElementById('adminSearch')?.value||'').toLowerCase(),c=document.getElementById('adminContent');if(currentTab==='rsvp'){let d=JSON.parse(localStorage.getItem('wisuda_rsvp')||'[]');if(s)d=d.filter(r=>r.name.toLowerCase().includes(s)||r.kelas.toLowerCase().includes(s));if(!d.length){c.innerHTML='<div class="p-12 text-center"><p class="text-navy-500 text-sm">Belum ada data RSVP</p></div>';return}c.innerHTML=`<div class="overflow-x-auto"><table class="admin-table"><thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Status</th><th>Tamu</th><th>Waktu</th><th></th></tr></thead><tbody>${d.map((r,i)=>`<tr><td class="text-navy-500">${i+1}</td><td class="font-medium text-white">${r.name}</td><td>${r.kelas}</td><td><span class="${r.attendance==='hadir'?'badge-hadir':'badge-tidak'}">${r.attendance==='hadir'?'✓ Hadir':'✗ Tidak'}</span></td><td>${r.guests||1}</td><td class="text-navy-500 text-xs">${new Date(r.timestamp).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td><button onclick="deleteRSVP(${i})" class="text-navy-600 hover:text-red-400 transition-colors"><span class="iconify" data-icon="lucide:trash-2" data-width="14"></span></button></td></tr>`).join('')}</tbody></table></div><div class="p-4 border-t border-gold-500/10 flex justify-between items-center"><span class="text-navy-500 text-xs">${d.length} data</span><button onclick="if(confirm('Hapus semua RSVP?')){localStorage.setItem('wisuda_rsvp','[]');renderAdminStats();renderAdminContent()}" class="text-red-400/50 hover:text-red-400 text-xs flex items-center gap-1"><span class="iconify" data-icon="lucide:trash-2" data-width="12"></span>Hapus Semua</button></div>`}else{let d=JSON.parse(localStorage.getItem('wisuda_messages')||'[]');if(s)d=d.filter(m=>m.name.toLowerCase().includes(s)||m.message.toLowerCase().includes(s));if(!d.length){c.innerHTML='<div class="p-12 text-center"><p class="text-navy-500 text-sm">Belum ada pesan</p></div>';return}c.innerHTML=`<div class="divide-y divide-gold-500/8">${d.map((m,i)=>`<div class="p-5 hover:bg-gold-500/3 transition-colors"><div class="flex items-start justify-between gap-3"><div class="flex items-start gap-3 flex-1"><div class="w-9 h-9 rounded-full bg-gold-500/10 flex items-center justify-center shrink-0 mt-0.5"><span class="text-gold-400 text-xs font-bold">${m.name.charAt(0)}</span></div><div class="flex-1 min-w-0"><div class="flex items-center gap-2 mb-1"><h4 class="text-sm font-semibold text-white">${m.name}</h4><span class="text-[10px] text-navy-600">${m.kelas||''}</span></div><p class="text-navy-300 text-sm leading-relaxed break-words">${m.message}</p><p class="text-[10px] text-navy-600 mt-2">${new Date(m.timestamp).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div></div><button onclick="deleteMessage(${i})" class="text-navy-600 hover:text-red-400 transition-colors shrink-0 mt-1"><span class="iconify" data-icon="lucide:trash-2" data-width="14"></span></button></div></div>`).join('')}</div><div class="p-4 border-t border-gold-500/10"><span class="text-navy-500 text-xs">${d.length} pesan</span></div>`}}
+        function deleteRSVP(i){if(!confirm('Hapus data ini?'))return;let d=JSON.parse(localStorage.getItem('wisuda_rsvp')||'[]');d.splice(i,1);localStorage.setItem('wisuda_rsvp',JSON.stringify(d));renderAdminStats();renderAdminContent()}
+        function deleteMessage(i){if(!confirm('Hapus pesan ini?'))return;let d=JSON.parse(localStorage.getItem('wisuda_messages')||'[]');d.splice(i,1);localStorage.setItem('wisuda_messages',JSON.stringify(d));renderAdminContent();renderMessages()}
+        function exportCSV(t){let d,f,h,r;if(t==='rsvp'){d=JSON.parse(localStorage.getItem('wisuda_rsvp')||'[]');if(!d.length){showToast('⚠️ Tidak ada data');return}f='rsvp-wisuda.csv';h=['No','Nama','Kelas','Kehadiran','Tamu','Waktu'];r=d.map((e,i)=>[i+1,`"${e.name}"`,`"${e.kelas}"`,e.attendance==='hadir'?'Hadir':'Tidak',e.guests||1,`"${new Date(e.timestamp).toLocaleString('id-ID')}"`])}else{d=JSON.parse(localStorage.getItem('wisuda_messages')||'[]');if(!d.length){showToast('⚠️ Tidak ada data');return}f='pesan-wisuda.csv';h=['No','Nama','Kelas','Pesan','Waktu'];r=d.map((e,i)=>[i+1,`"${e.name}"`,`"${e.kelas||'-'}"`,`"${e.message.replace(/"/g,'""')}"`,`"${new Date(e.timestamp).toLocaleString('id-ID')}"`])}const c=[h.join(','),...r.map(e=>e.join(','))].join('\n'),b=new Blob(['\uFEFF'+c],{type:'text/csv;charset=utf-8;'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=f;a.click();URL.revokeObjectURL(u);showToast('📁 CSV berhasil didownload!')}
+    </script>
+</body>
+</html>
